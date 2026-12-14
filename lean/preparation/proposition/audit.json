@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t 取零会让逐点条件恒真，故正位移约束必要。n 等于一时仍检查位置一。a 等于零从第一条蕴含的前提排除。",
+      "clause": "positive-shift-and-closed-interval",
+      "conclusion": "同一平移量必须重现整个初段的成员模式。两端点和所有中间位置都进入逐点比较，平移后的 a+t 可以超出初段。",
+      "definitions": "admissible 的两个自然数参数依次为段长和位移。约束 0 < t 使平移向右，两个连续蕴含使 1 和 n 都属于检查范围。",
+      "dependencies": "自然数顺序和加法即可确定区间及平移。Bloom 第 675 题及固定 Formal Conjectures 的 IsTranslation 也用含端点的初段。",
+      "hypotheses": "位移取正整数，段长由 1 ≤ N ≤ n 保证为正。a 只在 1 ≤ a 且 a ≤ n 同时成立时触发成员资格检查。",
+      "nonvacuity": "每个正段长至少含位置一，所以闭区间内的检查有实际对象。四月稿命题 1.1 还构造了满足全部位置条件的正位移。",
+      "quantifiers": "先固定段长 n 和同一个位移 t，再对所有自然数位置 a 检查闭区间条件。位移在位置量词之外，整段必须使用同一位移。",
+      "scope_and_credit": "Erdős 1979 年第 69 页第 5 项第一段给出平移定义。扫描的比较号下臂有附加笔画，Bloom 和两份固定书面解答均明确采用闭区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一是无平方因子数，四有素数平方因子。平移将二者配成同一位置时会违反等价，两个方向也同时防止把有平方因子的数移成无平方因子数。",
+      "clause": "squarefree-membership-equivalence",
+      "conclusion": "英文规定两个位置同时无平方因子，或者各有素数平方因子。中文和 Lean 用无平方因子性的当且仅当给出相同的真假配对。",
+      "definitions": "在正自然数上，Mathlib 的 Squarefree 表达没有非单位平方因子。由素因子分解，这等价于不被任何素数的平方整除。",
+      "dependencies": "目标直接使用自然数上的 Squarefree。无平方因子条件与两篇书面证明中平方自由集合的指标函数取值一致。",
+      "hypotheses": "a 至少为一且 t 大于零，两个被比较的整数因此均为正。这里无需规定平移量与 a 互素，也无需限制 a+t 的大小。",
+      "nonvacuity": "真假两种成员状态都可能在同一初段出现。长度至少为四时，位置一和四就要求平移保留两种状态。",
+      "quantifiers": "每个区间内的位置分别满足双向等价。非无平方因子时，原位置和平移后的位置各可有自己的素数平方因子。",
+      "scope_and_credit": "原问固定无平方因子数集作为例子。Ho 四月稿公式 1.1 与十月稿公式 1 都按相同对象和双向条件定义合格性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "比较变量 s 可以遍历零，但零无法通过合格前提。取 s 等于 t 时允许相等，确认最小性的比较使用非严格不等式。",
+      "clause": "attained-least-shift",
+      "conclusion": "t 是该段的最小正合格位移。量词内的严格下界施加于这个实际最小值，并可由最小性传递到该段全部合格位移。",
+      "definitions": "通过 admissible n t 给出达到性，再以任一合格 s 都满足 t ≤ s 定义最小元。自然数序的反对称性保证该值唯一。",
+      "dependencies": "自然数良序给出最小元。固定 Formal Conjectures 使用自然数集合的 sInf，已知非空时与本题的显式取得条件等价。",
+      "hypotheses": "经典筛法给出每个正段长的合格正位移，故自然数良序可用。该事实支持题面定义，Lean 正向证明仍须产生实际位移见证。",
+      "nonvacuity": "存在量词与合格性阻止空集合上的全称比较形成假见证。Ho 四月稿证明对每个正段长都有真正合格的 t。",
+      "quantifiers": "对每个达到阈值的 n 选择一个合格 t，并对该 n 的全部自然数 s 比较。不同段长的最小位移允许各自取值。",
+      "scope_and_credit": "Erdős 第 5 项第三段取满足平移定义的最小位移。Ho 四月稿命题 1.1 写出存在性证明，推论 3.2 把统一下界应用于最小值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于 N 时也在全称范围内。n 等于一时最小位移为一，无法超过 exp(1)。有限多个小段长的失败与最终成立相容。",
+      "clause": "fixed-positive-exponent-and-eventual-range",
+      "conclusion": "证明需给出统一的指数与阈值。已有最小元存在性把否证等价改写为每个正 c 和每个正阈值之后都有一个段长使下界失败。",
+      "definitions": "自然数趋向无穷时最终成立可以取一个自然数阈值。若阈值为零，取原阈值与一的最大值便得到 Lean 所用的形式。",
+      "dependencies": "固定 Formal Conjectures 在自然数的 atTop 上给出最终量词。实数指数的正性与自然数阈值属于原问的定量范围。",
+      "hypotheses": "c 的正性是待证明的见证条件，N 的正性排除零段长。题面只要求存在一个正指数，两份文献分别给出足以选取见证的范围。",
+      "nonvacuity": "任取正自然数 N，N 本身及其后所有自然数均进入范围。四月稿可取固定 c 为三分之一，十月初等证明可取五分之一。",
+      "quantifiers": "量词顺序是存在固定正实数 c，存在可依 c 选择的正自然数 N，此后对每个 n ≥ N 断言关于该 n 最小位移的结论。",
+      "scope_and_credit": "Bloom 第 675 题第三项第二问写明某个正常数。固定 Formal Conjectures 第 122 行说明为何按充分大理解，原文第三段亦以增长为语境。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小位移恰好等于指数值时，该不等式失败。结合最小元存在，否证中的失败包含最小位移小于或等于实数下界。",
+      "clause": "strict-real-exponential-bound",
+      "conclusion": "中英文公式以最小位移严格大于指数值书写。Lean 交换左右写作严格小于，保留了原不等式的方向与严格性。",
+      "definitions": "n 先嵌入实数，在实数上取以 c 为指数的幂。Real.exp 为自然指数函数，比较前将最小自然数位移也嵌入实数。",
+      "dependencies": "Lean 使用 Mathlib 的实数幂与指数函数。四月稿的强范围用 Nunes 期刊版及素数定理，十月稿的初等范围可由模类计数与切比雪夫估计获得。",
+      "hypotheses": "段长的正性提供实幂的正底数。外层要求 c 为正，内层合取要求 t 是真正取得的最小值，下界的比较发生在实数中。",
+      "nonvacuity": "四月稿从一批素数平方整除每个合格位移推出其对数的下界，最终严格超过对应实幂，取指数得到所需严格式。",
+      "quantifiers": "固定指数 c 用于阈值后的每个 n。该长度的最小自然数位移是唯一被比较的 t，统一下界也约束同段的所有合格位移。",
+      "scope_and_credit": "Erdős 的原句给出严格指数下界。Ho 推论 3.2 和十月定理 1.2 都给出肯定答案，两版的证明范围足以实现 Lean 中的存在量词。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2199d55be3d05be873b494502479a17276cb9982abd22f13e497ec267ef019c",
+  "repository": "lean4human/L4H-20261214-021059-AC7A-SquarefreeMinimumTranslationHasExponentialLowerBound",
+  "reviewer_operation": "site-review-GvnXt5G_Opu5MRXLO6Ru5D2Sdl2kccn-GB8hiNgPq2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1979 年 Mathematics Magazine 版第 69 页第 5 项先定义初段平移，说明无平方因子数的平移存在性，再对最小位移写出明确的严格指数下界。Bloom 第 675 题第三项的第二问与这一明确猜想相同。最小平移量由达到性与对所有合格位移的比较唯一确定。对一个固定正指数，正阈值给出的全称自然数范围精确表达最终成立。故证明整个 Lean 目标直接回答该问为是，否证整个目标则等价于每个正指数、每个正阈值之后仍有最小位移小于或等于指数值的段长。精确增长阶与相邻子问各有独立目标。",
+  "source_digest": "f0068665f3521f006523ecac5883b344fbc54ba660df43a3f47bd439e6bc221b",
+  "target_id": "proposition"
+}

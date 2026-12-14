@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "336f1417ad5a268ed8d5eac714520307e80e2401cefeed2278fe62084580781d",
-      "source": {
-        "revision": "06335c047c5b0b222130c20c3d630eaa1308f9db",
-        "path": "README.md",
-        "sha256": "f0068665f3521f006523ecac5883b344fbc54ba660df43a3f47bd439e6bc221b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 69, Translation Properties, item 5, third paragraph, the conjectured squarefree lower bound.",
-        "prior_credit": "Boon Suan Ho’s April 2026 note credits GPT-5.4 Pro for the argument and proves the lower bound. The October 2026 rewrite adds an elementary proof of a positive exponent in a smaller range."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c>0$ such that for every sufficiently large positive integer $n$, the least admissible shift satisfies\n$$\nt_n>\\exp(n^c)?\n$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于无平方因子数最小平移量的指数下界猜想",
           "value": "该目标用可达到性和最小性刻画最小平移量，并检验是否存在统一的拉伸指数下界。它对应原文给出明确不等式的猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度 n 等于 N 时进入结论，位置 a 等于 1 或 n 时均须检查。t 等于零不合格。n 等于 1 时最小量为 1，所以最终量词不可改为全部正整数。最小量等于实数下界时，严格不等式失败。",
+        "correspondence": {
+          "conclusion": "固定的正实指数作用于每个充分大的自然数段长。每一段的最小正平移量转成实数后严格大于自然指数函数在该实幂处的值。",
+          "correspondence": "英文两种成员状态的写法与中文的当且仅当等价。Lean 用自然数上的双向蕴含与最小元刻画表达同一判据，再以自然数阈值展开最终量词。",
+          "definitions": "平移量取正整数，保留从 1 到 n 的每个整数在无平方因子数集中的成员资格。每个 n 的最小量必须是实际合格的平移，并且不大于任何其他合格平移。",
+          "hypotheses": "数集固定为所有无平方因子正整数，整数段长和位移取正。取一个正实指数和一个正自然数阈值后，对所有达到阈值的段长要求成立。存在性已有独立的筛法证明。",
+          "reviewer": "site-review-GvnXt5G_Opu5MRXLO6Ru5D2Sdl2kccn-GB8hiNgPq2Q",
+          "scope": "本题裁决原文无平方因子数例子中的明确下界。精确增长阶、两平方和集合的平移存在性、素数分割题，以及放宽筛法条件的问题各自超出该目标。",
+          "source_statement": "Paul Erdős 在 Mathematics Magazine 1979 年第 52 卷第 2 期印刷页第 69 页「Translation Properties」第 5 项第三段写下无平方因子数的严格指数下界猜想。第一段给出初段平移定义并说明存在性。Bloom 第 675 题的第三项把增长速度与这个明确下界分别问出。"
+        },
+        "dependencies": "Lean 目标只导入 Mathlib，用自然数的 Squarefree、序关系与实数的 Real.rpow、Real.exp。原文已知平移存在性由 Ho 四月稿命题 1.1 给出证明。十月稿定理 1.2 可用初等同余计数和切比雪夫估计独立得到指数下界。",
+        "domains": "c 是正实数。N、n、a、t、比较平移 s 均属自然数，其中 N 和 t 显式为正，n 由阈值保证为正，a 落在含两端点的自然数初段，s 的正性由合格条件保证。",
+        "evidence": {
+          "audit_sha256": "bf0c6657e7c888d03c2b0b64be8f0315d5091d23874057771648ce114568ed23",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2199d55be3d05be873b494502479a17276cb9982abd22f13e497ec267ef019c"
+        },
+        "nonvacuity": "每个正段长的合格位移集合已知非空，且自然数良序使最小元实际取得。任意正自然数阈值之后都有可检查的段长，四月稿与十月稿分别提供可固定为三分之一和五分之一的指数。",
+        "preparer": "site-publication-06335c047c5b0b222130c20c3d630eaa1308f9db",
+        "reviewer": "site-review-GvnXt5G_Opu5MRXLO6Ru5D2Sdl2kccn-GB8hiNgPq2Q",
+        "source_sha256": "f0068665f3521f006523ecac5883b344fbc54ba660df43a3f47bd439e6bc221b",
+        "target_digest": "336f1417ad5a268ed8d5eac714520307e80e2401cefeed2278fe62084580781d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 69, Translation Properties, item 5, third paragraph, the conjectured squarefree lower bound.",
+        "path": "README.md",
+        "prior_credit": "Boon Suan Ho’s April 2026 note credits GPT-5.4 Pro for the argument and proves the lower bound. The October 2026 rewrite adds an elementary proof of a positive exponent in a smaller range.",
+        "revision": "06335c047c5b0b222130c20c3d630eaa1308f9db",
+        "sha256": "f0068665f3521f006523ecac5883b344fbc54ba660df43a3f47bd439e6bc221b"
+      },
+      "state": "ready",
+      "target_digest": "336f1417ad5a268ed8d5eac714520307e80e2401cefeed2278fe62084580781d"
     }
   }
 }
