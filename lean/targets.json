@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021059-AC7A-SquarefreeMinimumTranslationHasExponentialLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "336f1417ad5a268ed8d5eac714520307e80e2401cefeed2278fe62084580781d",
+      "source": {
+        "revision": "aeab19d9a8e395cd23a8c617ecc1775c15872afa",
+        "path": "README.md",
+        "sha256": "06b886f8788f17d9f40b147ad6cd43018e070abbcf6bdc733e4a37f84aa8da2c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 69, Translation Properties, item 5, third paragraph, the conjectured squarefree lower bound.",
+        "prior_credit": "Boon Suan Ho’s April 2026 note credits GPT-5.4 Pro for the argument and proves the lower bound. The October 2026 rewrite adds an elementary proof of a positive exponent in a smaller range."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $c>0$ such that for every sufficiently large positive integer $n$, the least admissible shift satisfies\n$$\nt_n>\\exp(n^c)?\n$$",
+          "title": "Erdős’s exponential lower bound conjecture for squarefree translation",
+          "value": "The target characterizes the least shift by attainment and minimality and asks for a uniform stretched exponential lower bound. It captures the quantitative conjecture stated in the source."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$，使得每个充分大的正整数 $n$ 的最小合格平移量都满足\n$$\nt_n>\\exp(n^c)?\n$$",
+          "title": "埃尔德什关于无平方因子数最小平移量的指数下界猜想",
+          "value": "该目标用可达到性和最小性刻画最小平移量，并检验是否存在统一的拉伸指数下界。它对应原文给出明确不等式的猜想。"
+        }
+      }
+    }
+  }
 }
